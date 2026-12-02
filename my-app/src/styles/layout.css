@@ -1,0 +1,72 @@
+/* Navbar */
+.navbar {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.navbar--solid { background: var(--white); box-shadow: 0 1px 0 var(--rule); }
+.navbar__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+/* Clear space: guide asks for half the mark's height around it; the bar's padding gives that */
+.navbar__logo img { height: 44px; width: auto; }
+.navbar__links { display: flex; gap: 2.25rem; list-style: none; margin: 0; padding: 0; }
+.navbar__links a {
+  position: relative; text-decoration: none; font-size: 0.9375rem; font-weight: 600;
+  color: color-mix(in srgb, var(--white) 88%, transparent); transition: color 0.2s;
+}
+.navbar--solid .navbar__links a { color: var(--navy); }
+.navbar__links a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+}
+.navbar__links a:hover::after, .navbar__links a[aria-current='page']::after { transform: scaleX(1); }
+.navbar__cta { display: flex; gap: 0.75rem; }
+.navbar--solid .btn--ghost-light { border-color: var(--rule); color: var(--navy); }
+.navbar__toggle {
+  display: none; background: none; border: 0; padding: 0.5rem; color: var(--white); cursor: pointer;
+}
+.navbar--solid .navbar__toggle { color: var(--navy); }
+.navbar__toggle svg { width: 26px; height: 26px; }
+
+.mobile-menu {
+  position: fixed; inset: var(--nav-h) 0 0; z-index: 49; background: var(--white);
+  padding: 2rem var(--gutter); display: flex; flex-direction: column; gap: 2rem;
+}
+.mobile-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.mobile-menu ul a {
+  display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--rule);
+  font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--navy);
+}
+.mobile-menu .btn-row { flex-direction: column; }
+
+@media (max-width: 960px) {
+  .navbar__links, .navbar__cta { display: none; }
+  .navbar__toggle { display: inline-flex; }
+  .navbar__logo img { height: 36px; }
+}
+
+/* Page header (navy band at the top of inner pages) */
+.page-header { background: var(--navy); color: var(--white); padding: calc(var(--nav-h) + clamp(4rem, 9vw, 7rem)) 0 clamp(4rem, 8vw, 6rem); position: relative; overflow: hidden; }
+.page-header__inner { position: relative; display: grid; gap: 1.5rem; max-width: 52rem; }
+.page-header .lead { color: color-mix(in srgb, var(--white) 82%, transparent); }
+
+/* Footer */
+.footer { background: var(--navy); color: var(--white); padding: clamp(4rem, 8vw, 6rem) 0 2.5rem; border-top: 1px solid color-mix(in srgb, var(--white) 10%, transparent); }
+.footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; }
+.footer__logo { width: 220px; height: auto; }
+.footer__blurb { margin-top: 1.5rem; max-width: 38ch; font-size: 1rem; color: color-mix(in srgb, var(--white) 72%, transparent); }
+.footer h2 { font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.footer ul a { display: inline-block; padding-block: 0.3rem; text-decoration: none; color: color-mix(in srgb, var(--white) 85%, transparent); transition: color 0.2s; }
+.footer ul a:hover { color: var(--gold); }
+.footer__bottom {
+  margin-top: 4rem; padding-top: 2rem; border-top: 1px solid color-mix(in srgb, var(--white) 12%, transparent);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+  font-size: 0.875rem; color: color-mix(in srgb, var(--white) 60%, transparent);
+}
+.footer__social { display: flex; gap: 0.5rem; }
+.footer__social a {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--white) 20%, transparent); color: var(--white); transition: color 0.2s, border-color 0.2s;
+}
+.footer__social a:hover { color: var(--gold); border-color: var(--gold); }
+.footer__social svg { width: 18px; height: 18px; }
+@media (max-width: 800px) { .footer__top { grid-template-columns: 1fr; } }

@@ -1,0 +1,42 @@
+/* Page transitions: a soft yellow screen (the intro without the logo) opens from the centre,
+   the content fades up and the opening lines arrive one after another. */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+.page-enter { animation: page-in 0.7s var(--ease-out) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Opening lines of each page arrive in sequence */
+.page-enter :is(.hero__inner, .page-header__inner) > * { animation: line-in 0.9s var(--ease-out) both; }
+.page-enter :is(.hero__inner, .page-header__inner) > :nth-child(1) { animation-delay: 0.1s; }
+.page-enter :is(.hero__inner, .page-header__inner) > :nth-child(2) { animation-delay: 0.2s; }
+.page-enter :is(.hero__inner, .page-header__inner) > :nth-child(3) { animation-delay: 0.32s; }
+.page-enter :is(.hero__inner, .page-header__inner) > :nth-child(4) { animation-delay: 0.44s; }
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+.route-veil {
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--gold-soft);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+}
+/* Close: the yellow sweeps in from the edges until the page is covered (blocks clicks meanwhile) */
+.route-veil--closing { animation: veil-close 0.55s cubic-bezier(0.65, 0, 0.35, 1) both; }
+/* Open: after a short hold, the circle widens from the centre onto the new page */
+.route-veil--opening { pointer-events: none; animation: veil-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
+@keyframes veil-close { from { --hole: 150vmax; } to { --hole: 0px; } }
+@keyframes veil-open { from { --hole: 0px; } to { --hole: 150vmax; } }
+
+/* Phone menu slides in gently */
+.mobile-menu { animation: page-in 0.4s var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .page-enter, .page-enter :is(.hero__inner, .page-header__inner) > * { animation: none; }
+  .route-veil { display: none; }
+}
