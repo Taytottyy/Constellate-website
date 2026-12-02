@@ -1,0 +1,9 @@
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.step { position: relative; padding: 2.25rem 2rem 2.5rem; background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--navy); display: grid; gap: 1rem; align-content: start; }
+.step__num { font-size: 2.75rem; font-weight: 700; line-height: 1; color: var(--gold); letter-spacing: -0.02em; }
+.step h3 { font-size: 1.3125rem; }
+.step p { font-size: 1rem; color: var(--ink-soft); }
+@media (max-width: 1024px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+.steps-cta { margin-top: 3.5rem; display: flex; justify-content: center; }
+

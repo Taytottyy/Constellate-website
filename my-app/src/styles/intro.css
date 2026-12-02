@@ -1,0 +1,52 @@
+/* Intro: the full-colour logomark on soft yellow, with a white glow behind it. The gold star sparkles,
+   then a circle opens from its centre and reveals the page underneath. */
+.intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 50% 50%, var(--white) 0, var(--white) 14vmin, color-mix(in srgb, var(--white) 55%, transparent) 26vmin, transparent 46vmin),
+    var(--gold-soft);
+  cursor: pointer;
+  /* The hole in the middle grows to open the page */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+}
+.intro--open { animation: intro-open 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+@keyframes intro-open { to { --hole: 150vmax; } }
+
+.intro__mark { width: clamp(150px, 34vmin, 300px); overflow: visible; animation: mark-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes mark-in { from { opacity: 0; transform: scale(0.86); } }
+.intro--open .intro__mark { animation: mark-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+@keyframes mark-out { to { opacity: 0; transform: scale(2.4); } }
+
+/* Every star part turns around the star's centre, not the SVG corner */
+.intro__mark * { transform-box: view-box; transform-origin: 62.675px 61.496px; }
+
+.intro__star { animation: star-sparkle 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+@keyframes star-sparkle {
+  0% { transform: scale(0.4) rotate(-90deg); opacity: 0; }
+  45% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+  70% { transform: scale(0.96) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.intro__diag { animation: diag-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+@keyframes diag-in { from { transform: scale(0.5) rotate(45deg); opacity: 0; } }
+
+.intro__glow { animation: glow 1.4s ease-out 0.4s both; }
+@keyframes glow {
+  0% { transform: scale(0.3); opacity: 0; }
+  40% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(1.1); opacity: 0.35; }
+}
+
+.intro__glint { transform: translate(var(--x), var(--y)) scale(0); animation: glint 0.7s ease-in-out both; }
+@keyframes glint {
+  0%, 100% { transform: translate(var(--x), var(--y)) scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: translate(var(--x), var(--y)) scale(var(--s)) rotate(45deg); opacity: 1; }
+}
+.intro__glint { transform-origin: 0 0; }
+
+/* While the intro plays, hold the page's own entrance and scrolling until the reveal */
+html.intro-active { overflow: hidden; }
+html.intro-active .page-enter,
+html.intro-active .page-enter :is(.hero__inner, .page-header__inner) > * { animation-play-state: paused; }

@@ -1,0 +1,65 @@
+/* Home: calm, light and spacious. One idea per section, no decoration. */
+
+.hero { position: relative; overflow: hidden; background: var(--navy); color: var(--white); }
+.hero .lead { color: color-mix(in srgb, var(--white) 80%, transparent); }
+.hero__inner { position: relative;
+  min-height: min(88svh, 860px); display: flex; flex-direction: column; justify-content: center; gap: 2rem;
+  padding-block: calc(var(--nav-h) + 4rem) 5rem;
+}
+.hero h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 18ch; }
+.hero .lead { max-width: 44ch; }
+
+/* School logos: endless, steady ticker */
+.universities { padding-block: clamp(4rem, 8vw, 6rem) 0; }
+.universities__label { margin-bottom: 2.75rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.marquee {
+  --logo-h: 64px;
+  --gap: clamp(3.5rem, 6vw, 5.5rem);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+/* Trailing padding equals the gap, so both lists are the same width and -50% lands exactly on the copy */
+.marquee ul { display: flex; align-items: center; gap: var(--gap); padding: 0.5rem var(--gap) 0.5rem 0; margin: 0; list-style: none; }
+/* Fixed height scaled per logo, natural width: every logo keeps its own proportions */
+.marquee img { width: auto; max-width: 290px; object-fit: contain; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .marquee { --logo-h: 48px; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { mask-image: none; }
+  .marquee__track { animation: none; width: auto; }
+  .marquee ul { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); }
+  .marquee ul[aria-hidden] { display: none; }
+}
+
+/* About */
+.about { display: grid; align-items: start; grid-template-columns: 1fr 2fr; gap: 2rem 4rem; border-top: 1px solid var(--rule); padding-top: 3rem; }
+.about__body { display: grid; gap: 1.75rem; }
+@media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+
+/* Contact */
+.cta__inner { display: grid; gap: 1.5rem; justify-items: start; }
+.cta .btn-row { margin-top: 0.75rem; }
+
+/* Home teasers of other pages (components/HomeSummary.jsx). They follow another white section, so no top padding. */
+.home-summary-section { padding-top: 0; }
+.home-summary { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--rule); padding-top: 3rem; }
+.home-summary__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+.home-summary__heading { display: grid; gap: 1.25rem; }
+.home-summary__link {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;
+  font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 0.3rem;
+}
+.home-summary__link svg { transition: transform 0.2s; }
+.home-summary__link:hover svg { transform: translate(2px, -2px); }
+.home-summary__items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.home-summary__items > li { display: grid; gap: 0.85rem; align-content: start; padding-top: 1.25rem; border-top: 2px solid var(--navy); }
+.home-summary__mark { font-size: 2rem; font-weight: 700; line-height: 1; color: var(--gold); letter-spacing: -0.02em; }
+.home-summary__mark svg { width: 30px; height: 30px; display: block; }
+.home-summary__title { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
+.home-summary__points { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+.home-summary__points li { position: relative; padding-left: 1.1rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+.home-summary__points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 2px; background: var(--gold); }
+@media (max-width: 860px) { .home-summary__items { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .home-summary__items { grid-template-columns: 1fr; gap: 1.5rem; } }
