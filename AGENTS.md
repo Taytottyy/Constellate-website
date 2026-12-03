@@ -83,7 +83,7 @@ Every animation needs a `@media (prefers-reduced-motion: reduce)` fallback. The 
 
 ## Common tasks
 
-- **New page:** `src/pages/X.jsx` (usually starting with `<PageHeader>`), a route in `src/App.jsx`, a menu entry in `data/links.js`, and a tab title in `TITLES` in `components/Layout.jsx`.
+- **New page:** `src/pages/X.jsx` (usually starting with `<PageHeader>`), a route in `src/App.jsx`, a menu entry in `data/links.js`, and a tab title in `TITLES` and a search description in `DESCRIPTIONS` in `components/Layout.jsx`.
 - **Edit the process steps or services:** `data/process.js` / `data/services.js` only. The Home summaries and the full pages update together.
 - **Short teaser of a page on Home:** reuse `components/HomeSummary.jsx` (props: `eyebrow`, `title`, `linkTo`, `linkLabel`, `items: [{ title, mark }]`), fed from `src/data/`, in `pages/Home.jsx`.
 - **New section on Home:** a component in `components/`, CSS in `styles/home.css` (or its own file), added in `pages/Home.jsx`.
