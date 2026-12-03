@@ -11,6 +11,14 @@ const TITLES = {
   '/team': 'Our Team | Constellate Strategy Group',
 }
 
+// Search-result snippet per page; '/' matches the description in index.html.
+const DESCRIPTIONS = {
+  '/': 'Constellate is an intercollegiate pro-bono consulting firm bridging the gap between ambitious student talent and under-resourced startups, small businesses, and nonprofits.',
+  '/how-it-works': 'How a Constellate engagement works, from first conversation to final deliverable: structured, mentored, pro-bono consulting by university students.',
+  '/services': 'Free, student-led consulting for small businesses, startups, and nonprofits: management, marketing, product, and research & operations, delivered by Constellate teams.',
+  '/team': 'Meet the student leaders behind Constellate Strategy Group, an intercollegiate pro-bono consulting firm with members at universities across the country.',
+}
+
 // Page change in two halves, timed to match transitions.css:
 // the soft yellow closes over the page, the route switches while covered, then it opens on the new page.
 const CLOSE_MS = 550
@@ -59,6 +67,7 @@ export default function Layout() {
   // `key` changes on every click, so clicking the page you are already on (e.g. Home) also returns to the top.
   useEffect(() => {
     document.title = TITLES[pathname] ?? TITLES['/']
+    document.querySelector('meta[name="description"]')?.setAttribute('content', DESCRIPTIONS[pathname] ?? DESCRIPTIONS['/'])
     const samePage = lastPath.current === pathname
     lastPath.current = pathname
     const target = hash && document.getElementById(hash.slice(1))
